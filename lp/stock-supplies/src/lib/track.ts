@@ -180,7 +180,12 @@ function clickId(fbclid?: string): string | undefined {
  * Sent from the browser, like the GHL pages, so the relay sees the visitor's IP and user agent.
  * Raw contact details go in; the relay hashes them. Shares the pixel's event_id, so Meta counts it once.
  */
-export const CAPI_RELAY = "https://fintellect-capi.vercel.app/api/capi";
+/**
+ * Where browser conversions are relayed to the Conversions API. Default: the shared fintellect-capi relay
+ * (First Home Buyer pixel). Set NEXT_PUBLIC_CAPI_RELAY_URL=/api/capi to use this site's own route, which
+ * sends to this site's NEXT_PUBLIC_META_PIXEL_ID with its META_CAPI_TOKEN.
+ */
+export const CAPI_RELAY = process.env.NEXT_PUBLIC_CAPI_RELAY_URL || "https://fintellect-capi.vercel.app/api/capi";
 
 export function relayConversion(
   eventName: string,
