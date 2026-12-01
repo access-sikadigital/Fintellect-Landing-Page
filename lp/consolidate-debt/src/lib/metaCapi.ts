@@ -15,6 +15,7 @@ export type CapiEvent = {
   phoneE164?: string;
   firstName?: string;
   lastName?: string;
+  externalId?: string;
   attribution: Record<string, string>;
   customData?: Record<string, unknown>;
 };
@@ -36,6 +37,7 @@ export async function sendToMetaCapi(ev: CapiEvent, req: NextRequest) {
           ...(ev.phoneE164 ? { ph: [sha256(ev.phoneE164.replace(/\D/g, ""))] } : {}),
           ...(ev.firstName ? { fn: [sha256(ev.firstName)] } : {}),
           ...(ev.lastName ? { ln: [sha256(ev.lastName.split(/\s+/).pop() ?? "")] } : {}),
+          ...(ev.externalId ? { external_id: [sha256(ev.externalId)] } : {}),
           country: [sha256("au")],
           client_ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined,
           client_user_agent: req.headers.get("user-agent") || undefined,
