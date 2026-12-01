@@ -19,7 +19,7 @@ import {
 } from "@/lib/quiz";
 import { checkEmail as checkEmailShared, sanitiseName, toE164 } from "@/lib/validation";
 import { ATTRIBUTION_KEYS, BOOK_PATH, PREFILL_KEYS, saveContact } from "@/lib/funnel";
-import { attribution, matchUser, newEventId, relayConversion, track, trackCustom } from "@/lib/track";
+import { attribution, matchUser, newEventId, relayConversion, track, trackCustom, trackQuizStep } from "@/lib/track";
 
 /**
  * The Vehicle & Equipment quiz (questions from the GHL quiz code v2) in the ATO page's React quiz:
@@ -197,6 +197,20 @@ export function LatestQuiz() {
   const n = S.length;
   const s = S[i];
 
+  // Funnel tracking: one event the first time each question is shown (GA4 quiz_step via GTM, Clarity
+  // quiz_step_<n>), so drop-off per question is visible. Reaching step 2 also counts as starting the
+  // quiz, even when step 1 is the amount slider rather than a choice.
+  const reached = useRef<Set<number>>(new Set());
+  useEffect(() => {
+    if (view.kind !== "quiz" || reached.current.has(i)) return;
+    reached.current.add(i);
+    if (i > 0 && !started.current) {
+      started.current = true;
+      trackCustom("QuizStart", { type: LOAN_TYPE });
+    }
+    trackQuizStep({ quiz: LOAN_TYPE, step_number: i + 1, step_name: S[i].key, total_steps: n });
+  }, [i, view.kind, n, S]);
+
   // slide-in after each render of a new step (two frames so the start state paints first)
   useEffect(() => {
     if (phase !== "in") return;
@@ -286,7 +300,6 @@ export function LatestQuiz() {
       started.current = true;
       trackCustom("QuizStart", { type: LOAN_TYPE });
     }
-    trackCustom("QuizStep", { step: i + 1, question: s.key });
     setTimeout(() => {
       const val = optText(o);
       setA((prev) => ({ ...prev, [s.key]: val }));
