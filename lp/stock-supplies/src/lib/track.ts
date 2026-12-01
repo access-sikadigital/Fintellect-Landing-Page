@@ -46,16 +46,41 @@ function ga4(event: string, params?: Record<string, unknown>, eventID?: string) 
   }
 }
 
+/** Microsoft Clarity custom event (used for Clarity funnels and to filter recordings). No-op without Clarity. */
+function clarityEvent(name: string) {
+  if (typeof window === "undefined") return;
+  try {
+    const c = (window as unknown as { clarity?: (...a: unknown[]) => void }).clarity;
+    if (typeof c === "function") c("event", name);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function track(event: string, params?: Record<string, unknown>, eventID?: string) {
   fbq()?.("track", event, params ?? {}, eventID ? { eventID } : undefined);
   dataLayerPush(event, params, eventID);
   ga4(event, params, eventID);
+  clarityEvent(event);
 }
 
 export function trackCustom(event: string, params?: Record<string, unknown>, eventID?: string) {
   fbq()?.("trackCustom", event, params ?? {}, eventID ? { eventID } : undefined);
   dataLayerPush(event, params, eventID);
   ga4(event, params, eventID);
+  clarityEvent(event);
+}
+
+/**
+ * Quiz funnel: fired the first time each question is shown (dataLayer event `fl_quizstep`, GA4
+ * `quiz_step`, Clarity `quiz_step_<n>`). Reaching step N means steps 1..N-1 were answered, so the
+ * drop-off at any question is (reached N) minus (reached N+1). Not sent to Meta: it would fire for
+ * every visitor on page load and adds nothing to ad optimisation.
+ */
+export function trackQuizStep(p: { quiz: string; step_number: number; step_name: string; total_steps: number }) {
+  dataLayerPush("QuizStep", p);
+  ga4("QuizStep", p);
+  clarityEvent(`quiz_step_${p.step_number}`);
 }
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
