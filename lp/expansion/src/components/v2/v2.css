@@ -1,0 +1,94 @@
+/*
+ * V2 landing page styles (John's Design canvas, Dec 2026).
+ * Scoped to .fx-v2. Holds the design's <style> block, a reset that undoes the site-wide Tailwind base
+ * styles (the design was drawn on plain browser defaults), the self-hosted fonts, and a theme layer
+ * that restyles the real quiz (#fl-quiz from latest.css) to match the design's quiz card.
+ */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("/fonts/Manrope-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/Inter-Variable.woff2") format("woff2");
+}
+
+/* ---------- Reset: render like the plain HTML design ---------- */
+.fx-v2, .fx-v2 *, .fx-v2 *::before, .fx-v2 *::after { box-sizing: content-box; }
+.fx-v2 h1, .fx-v2 h2, .fx-v2 h3, .fx-v2 h4 { font-family: inherit; font-weight: bold; letter-spacing: normal; line-height: inherit; text-wrap: wrap; }
+.fx-v2 p { text-wrap: wrap; }
+.fx-v2 img { max-width: none; }
+.fx-v2 svg { display: inline; }
+.fx-v2 { font-feature-settings: normal; -webkit-font-smoothing: antialiased; background: #FFFBF2; }
+.fx-v2 button { box-sizing: border-box; }
+.fx-v2 input, .fx-v2 select { box-sizing: border-box; }
+
+/* ---------- Design <style> ---------- */
+.fx-v2 a { color: #206943; }
+.fx-v2 a:hover { color: #0B2418; }
+@keyframes fxMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.fx-v2 .fx-track { display: flex; width: max-content; will-change: transform; animation: fxMarquee 60s linear infinite; }
+.fx-v2 .fx-btn { transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+.fx-v2 .fx-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(242, 164, 0, 0.4); background: #FFC64D !important; color: #0B2418 !important; }
+.fx-v2 .fx-card { transition: transform 0.2s, box-shadow 0.2s; }
+.fx-v2 .fx-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(11, 36, 24, 0.14); }
+.fx-v2 .fx-clamp { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.fx-v2 .fx-faq summary { list-style: none; cursor: pointer; }
+.fx-v2 .fx-faq summary::-webkit-details-marker { display: none; }
+.fx-v2 .fx-plus { transition: transform 0.2s, background 0.2s; }
+.fx-v2 .fx-faq[open] .fx-plus { transform: rotate(45deg); background: #FFB627; }
+.fx-v2 .fx-mcta { display: none; }
+@media (max-width: 640px) {
+  .fx-v2 .fx-acl { display: none !important; }
+  .fx-v2 .fx-hdr { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-v2 .fx-track { animation: none; }
+}
+
+/* ---------- Quiz theme: the real quiz in the design's card ---------- */
+.fx-v2 #fl-quiz {
+  --g: #206943; --d: #0B2418; --c: #FFFBF2; --s: #E6E2D6; --m: #47564D; --hi: #F1F8F2; --amber: #FFB627;
+  font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: transparent; border: 0; border-radius: 0; padding: 0; max-width: none; box-shadow: none; min-height: 380px;
+}
+.fx-v2 #fl-quiz .fl-top { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g); margin-bottom: 10px; min-height: 22px; }
+.fx-v2 #fl-quiz .fl-back-pill { text-transform: none; letter-spacing: 0; }
+.fx-v2 #fl-quiz .fl-tag { text-transform: none; letter-spacing: 0.02em; }
+.fx-v2 #fl-quiz .fl-bar { height: 6px; background: #EFEBDD; margin-bottom: 20px; }
+.fx-v2 #fl-quiz .fl-bar span { background: var(--amber); }
+.fx-v2 #fl-quiz h3 { font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(21px, 5.6vw, 25px); line-height: 1.2; letter-spacing: -0.01em; color: var(--d); }
+.fx-v2 #fl-quiz .fl-help { margin-bottom: 14px; }
+.fx-v2 #fl-quiz button.fl-opt { border: 1.5px solid var(--s); border-radius: 12px; font-size: 16px; padding: 15px 16px; background: #FFFFFF; color: var(--d); }
+.fx-v2 #fl-quiz button.fl-opt .fl-dot { display: none; }
+.fx-v2 #fl-quiz button.fl-opt:hover, .fx-v2 #fl-quiz button.fl-opt:focus-visible { border-color: var(--g); background: var(--hi); box-shadow: none; }
+.fx-v2 #fl-quiz button.fl-opt.sel { border-color: var(--g); background: var(--g); color: #FFFFFF; }
+.fx-v2 #fl-quiz .fl-amt { font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(40px, 11vw, 52px); letter-spacing: -0.02em; color: var(--d); }
+.fx-v2 #fl-quiz .fl-next { background: var(--amber); color: var(--d); border-radius: 999px; }
+.fx-v2 #fl-quiz .fl-next:hover { background: #FFC64D; color: var(--d); box-shadow: 0 12px 26px rgba(242, 164, 0, 0.4); }
+.fx-v2 #fl-quiz label { font-size: 13.5px; color: var(--m); }
+.fx-v2 #fl-quiz .fl-spin { border-color: rgba(11, 36, 24, 0.25); border-top-color: var(--d); }
+.fx-v2 #fl-quiz .fl-trust { margin-top: 16px; }
+
+/* ---------- Phones: quiz moves up under the headline (badge → headline → quiz → intro → ticks → Robert) ---------- */
+@media (max-width: 767px) {
+  .fx-v2 .fx-hero-row { row-gap: 0 !important; }
+  .fx-v2 .fx-hero-copy { display: contents; }
+  .fx-v2 .fx-hero-copy > * { flex: 1 1 100%; order: 4; min-width: 0; }
+  .fx-v2 .fx-hero-copy > :nth-child(1) { flex: 0 1 auto; order: 1; }
+  .fx-v2 .fx-hero-copy > :nth-child(2) { order: 2; }
+  .fx-v2 .fx-hero-quiz { order: 3; flex: 1 1 100% !important; max-width: none !important; margin: 0 0 32px; }
+}
+
+/* ---------- Phones: sticky call to action, shown once the quiz is scrolled past ---------- */
+@media (max-width: 640px) {
+  .fx-v2 .fx-mcta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; transform: translateY(110%); transition: transform 0.3s ease; }
+  .fx-v2 .fx-mcta.fx-mcta-on { transform: none; }
+}
