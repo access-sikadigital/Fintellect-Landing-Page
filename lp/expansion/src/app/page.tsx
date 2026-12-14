@@ -1,9 +1,9 @@
-import { LatestLanding } from "@/components/latest/LatestLanding";
+import { V2Landing } from "@/components/v2/V2Landing";
 
 /**
- * Home page: the Expansion landing page (the ATO page's LATEST design with the Expansion copy and quiz),
- * with Lenis smooth scrolling and smooth quiz step transitions.
+ * Home page: the V2 landing page design (Dec 2026). The previous design is still in
+ * components/latest/LatestLanding.tsx; the quiz, lead route and tracking are shared by both.
  */
 export default function Page() {
-  return <LatestLanding />;
+  return <V2Landing />;
 }
