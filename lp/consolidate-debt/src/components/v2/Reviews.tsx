@@ -3,13 +3,8 @@
 
 import { useState } from "react";
 
-/** Google reviews from the V2 design: three cards, each clamped to five lines with Read more / Show less. */
+/** Google reviews from the V2 design: two cards, each clamped to five lines with Read more / Show less. */
 const REVIEWS = [
-  {
-    name: "John Sikalias",
-    tint: "#206943",
-    text: "Rob and the team at Fintellect were fantastic to deal with! They managed to get our finance approved when other lenders couldn’t make it happen. Really impressed with the effort and dedication they put into getting us across the line. The whole team went above and beyond, and we couldn’t be happier with the outcome. Highly recommend Fintellect to anyone looking for a reliable mortgage broker who knows how to get things done!",
-  },
   {
     name: "Phyras El Amin",
     tint: "#C2410C",
