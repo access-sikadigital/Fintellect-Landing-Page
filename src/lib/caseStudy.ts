@@ -26,7 +26,7 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: true,
+  approved: false,
   kind: "example",
   headline: "How a Melbourne electrician got the ATO",
   headlineAccent: "off his back.",

@@ -26,7 +26,7 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: true,
+  approved: false,
   kind: "example",
   headline: "How a Geelong landscaper stopped",
   headlineAccent: "waiting on builders to pay.",

@@ -26,7 +26,7 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: true,
+  approved: false,
   kind: "example",
   headline: "How a Bendigo plumber added two utes",
   headlineAccent: "without touching his savings.",
