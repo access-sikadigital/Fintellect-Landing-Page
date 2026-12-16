@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FunnelCard, FunnelHero, FunnelPage } from "@/components/latest/FunnelChrome";
+import { Accent, FunnelCard, FunnelHero, FunnelPage } from "@/components/latest/FunnelChrome";
 import { BookingCalendar } from "@/components/latest/BookingCalendar";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export default function BookPage() {
         eyebrow="Last step"
         title={
           <>
-            Book your free 15-minute <em style={{ fontStyle: "normal", fontWeight: "inherit", color: "#9FD3A8" }}>lending review.</em>
+            Book your free 15-minute <Accent>lending review.</Accent>
           </>
         }
         intro="Pick a time for a phone call with Robert. He'll go through which lenders could roll your debts into one repayment and what that might look like for your business. No credit check and no obligation."
