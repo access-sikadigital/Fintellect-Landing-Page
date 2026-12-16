@@ -3,7 +3,14 @@
  * (NEXT_PUBLIC_META_PIXEL_ID unset) or blocked by the browser.
  */
 
+import { SERVICE } from "./service";
+
 type Fbq = (...args: unknown[]) => void;
+
+/** Every event carries the page's service; content_category defaults to it for Meta's standard field. */
+function withService(params?: Record<string, unknown>): Record<string, unknown> {
+  return { content_category: SERVICE, ...(params ?? {}), service: SERVICE };
+}
 
 function fbq(): Fbq | null {
   if (typeof window === "undefined") return null;
@@ -57,15 +64,17 @@ function clarityEvent(name: string) {
   }
 }
 
-export function track(event: string, params?: Record<string, unknown>, eventID?: string) {
-  fbq()?.("track", event, params ?? {}, eventID ? { eventID } : undefined);
+export function track(event: string, rawParams?: Record<string, unknown>, eventID?: string) {
+  const params = withService(rawParams);
+  fbq()?.("track", event, params, eventID ? { eventID } : undefined);
   dataLayerPush(event, params, eventID);
   ga4(event, params, eventID);
   clarityEvent(event);
 }
 
-export function trackCustom(event: string, params?: Record<string, unknown>, eventID?: string) {
-  fbq()?.("trackCustom", event, params ?? {}, eventID ? { eventID } : undefined);
+export function trackCustom(event: string, rawParams?: Record<string, unknown>, eventID?: string) {
+  const params = withService(rawParams);
+  fbq()?.("trackCustom", event, params, eventID ? { eventID } : undefined);
   dataLayerPush(event, params, eventID);
   ga4(event, params, eventID);
   clarityEvent(event);
@@ -78,8 +87,9 @@ export function trackCustom(event: string, params?: Record<string, unknown>, eve
  * every visitor on page load and adds nothing to ad optimisation.
  */
 export function trackQuizStep(p: { quiz: string; step_number: number; step_name: string; total_steps: number }) {
-  dataLayerPush("QuizStep", p);
-  ga4("QuizStep", p);
+  const params = { ...p, service: SERVICE };
+  dataLayerPush("QuizStep", params);
+  ga4("QuizStep", params);
   clarityEvent(`quiz_step_${p.step_number}`);
 }
 
@@ -220,7 +230,7 @@ export function relayConversion(
         action_source: "website",
         ...user,
         user_data: user,
-        custom_data: customData,
+        custom_data: withService(customData),
       }),
     }).catch(() => {});
   } catch {
