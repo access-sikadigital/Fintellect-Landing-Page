@@ -1,13 +1,16 @@
 /**
  * Case study for the CaseStudy section (components/v2/CaseStudy.tsx).
  *
- * Every field below is a PLACEHOLDER. Only real, client-approved details from Robert go here: no invented
- * deals, amounts or outcomes. Once Robert has signed off the wording, replace each [bracket] and set
- * approved to true. While approved is false the section shows on preview deployments only, never in production.
+ * The deal below is the one from the V2 design. It is NOT a confirmed client deal, so kind is "example":
+ * it shows with an "Example scenario" label and an "illustration, not a real client" note. Only switch
+ * kind to "real" for a deal Robert has confirmed and signed off. Set approved to false to hide it on the live site (it then shows on preview deployments only).
  * The photo is a stock image: keep alt text generic so it doesn't read as a photo of the client.
  */
 export type CaseStudyContent = {
+  /** True once John or Robert has OK'd publishing this exact wording */
   approved: boolean;
+  /** "real" = an actual client deal Robert signed off. "example" = illustrative, shown with an "Example scenario" label and note. */
+  kind: "real" | "example";
   headline: string;
   headlineAccent: string;
   /** Badge over the photo, e.g. "Plumbing · VIC" */
@@ -23,20 +26,21 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: false,
-  headline: "How a [suburb] [type of business]",
-  headlineAccent: "[result, in one line].",
-  tag: "[Industry] · [State]",
-  badge: "$[amount] [what the loan paid for]",
+  approved: true,
+  kind: "example",
+  headline: "How a café could open a second site",
+  headlineAccent: "and keep its buffer.",
+  tag: "Hospitality · VIC",
+  badge: "$150K fit-out loan over 5 years",
   image: { src: "/images/v2/case-cafe.jpg", alt: "Café owner in an apron smiling behind the counter" },
-  title: "[One-line outcome]",
-  compareLabel: "How the growth was funded",
+  title: "Second site open, cash buffer untouched",
+  compareLabel: "How the second site was funded",
   rows: [
-    { label: "Loan", value: "[figure]", tone: "neutral" },
-    { label: "Cash kept in reserve", value: "[figure]", tone: "after" },
+    { label: "Loan", value: "$150K", tone: "neutral" },
+    { label: "Savings kept in reserve", value: "$60K", tone: "after" },
   ],
   points: [
-    "[The situation: what the business needed and why.]",
-    "[What Robert arranged: loan type, term, lender type. Then the result.]",
+    "A busy café has found a second site, but paying for the fit-out in cash would use up nearly all its savings.",
+    "A $150,000 loan over five years covers the fit-out and equipment. The second site can open on schedule, and the owners keep $60,000 in the bank to cover the first slow months.",
   ],
 };

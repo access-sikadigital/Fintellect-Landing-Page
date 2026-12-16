@@ -4,8 +4,8 @@ import { caseStudy } from "@/lib/caseStudy";
 /**
  * Case study section in the V2 design. The words live in lib/caseStudy.ts.
  *
- * Shown on the live site only when `approved` is true there, which is meant to be set only once Robert
- * has signed off a real client deal. Until then it shows on Vercel preview deployments and `next dev`
+ * Shown on the live site only when `approved` is true there. kind "example" labels it "Example scenario" with an
+ * "illustration, not a real client" note; kind "real" is only for a deal Robert has signed off. Until then it shows on Vercel preview deployments and `next dev`
  * with a red "placeholder" bar, so the layout can be reviewed. Production builds never show placeholder text.
  */
 export function CaseStudy() {
@@ -24,10 +24,10 @@ export function CaseStudy() {
       <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
         {!c.approved && (
           <div role="note" style={{ background: "#B3261E", color: "#FFFFFF", fontWeight: "700", fontSize: "14px", padding: "10px 16px", borderRadius: "10px", marginBottom: "24px" }}>
-            PLACEHOLDER: preview only. This section stays off the live page until Robert approves a real client deal (set approved: true in lib/caseStudy.ts).
+            PREVIEW ONLY: this section is hidden on the live page until it is approved (approved: true in lib/caseStudy.ts).
           </div>
         )}
-        <div style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: "12px", color: "#9A5B00" }}>Case study</div>
+        <div style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".12em", textTransform: "uppercase", marginBottom: "12px", color: "#9A5B00" }}>{c.kind === "real" ? "Case study" : "Example scenario"}</div>
         <h2 style={{ fontFamily: "Manrope, Inter, sans-serif", fontWeight: "800", fontSize: "clamp(28px, 3.6vw, 46px)", lineHeight: "1.1", letterSpacing: "-0.02em", margin: "0 0 40px", maxWidth: "780px" }}>
           {c.headline} <span style={{ color: "#206943" }}>{c.headlineAccent}</span>
         </h2>
@@ -55,6 +55,11 @@ export function CaseStudy() {
                 <div key={p} style={{ display: "flex", gap: "12px" }}>{tick}<span>{p}</span></div>
               ))}
             </div>
+            {c.kind !== "real" && (
+              <p style={{ fontSize: "13px", lineHeight: "1.5", color: "#6B756E", margin: "18px 0 0" }}>
+                Illustrative example of how this type of finance can work, not a real Fintellect client. Your outcome depends on your circumstances and lender approval.
+              </p>
+            )}
           </div>
         </div>
       </div>
