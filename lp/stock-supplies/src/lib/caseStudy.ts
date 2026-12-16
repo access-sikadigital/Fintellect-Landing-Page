@@ -1,9 +1,8 @@
 /**
  * Case study for the CaseStudy section (components/v2/CaseStudy.tsx).
  *
- * The deal below is the one from the V2 design. It is NOT a confirmed client deal, so kind is "example":
- * it shows with an "Example scenario" label and an "illustration, not a real client" note. Only switch
- * kind to "real" for a deal Robert has confirmed and signed off. Set approved to false to hide it on the live site (it then shows on preview deployments only).
+ * The deal below is from the V2 design. John confirmed on 16 Dec 2026 that it is a real Fintellect client deal
+ * cleared to publish, so kind is "real" (labelled "Case study", no illustration note). Set approved to false to hide it on the live site (it then shows on preview deployments only).
  * The photo is a stock image: keep alt text generic so it doesn't read as a photo of the client.
  */
 export type CaseStudyContent = {
@@ -26,8 +25,8 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: false,
-  kind: "example",
+  approved: true,
+  kind: "real",
   headline: "How a Melbourne wholesaler took the",
   headlineAccent: "bulk-buy discount.",
   tag: "Wholesale · VIC",
