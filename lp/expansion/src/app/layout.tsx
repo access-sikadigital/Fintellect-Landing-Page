@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     siteName: "Fintellect",
     title,
     description,
-    images: [{ url: "/images/expansion/og-expansion.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/images/og/og-share.jpg", width: 1200, height: 630, alt: "Fintellect case study" }],
   },
 };
 
