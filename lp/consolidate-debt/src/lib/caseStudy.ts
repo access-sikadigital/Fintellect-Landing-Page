@@ -26,7 +26,7 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: true,
+  approved: false,
   kind: "example",
   headline: "How a Dandenong freight business got",
   headlineAccent: "off the daily debits.",

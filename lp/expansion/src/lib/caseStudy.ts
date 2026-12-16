@@ -26,7 +26,7 @@ export type CaseStudyContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  approved: true,
+  approved: false,
   kind: "example",
   headline: "How a café could open a second site",
   headlineAccent: "and keep its buffer.",
