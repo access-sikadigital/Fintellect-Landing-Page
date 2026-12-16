@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { attribution } from "@/lib/track";
 import { ATTRIBUTION_KEYS, GHL_CALENDAR_ID, GHL_EMBED_SCRIPT, GHL_WIDGET_URL, PREFILL_KEYS, THANK_YOU_PATH } from "@/lib/funnel";
 
@@ -16,6 +16,12 @@ import { ATTRIBUTION_KEYS, GHL_CALENDAR_ID, GHL_EMBED_SCRIPT, GHL_WIDGET_URL, PR
  */
 export function BookingCalendar() {
   const frame = useRef<HTMLIFrameElement>(null);
+  // form_embed.js keeps the iframe hidden until GHL's widget has finished loading, which can take a few
+  // seconds (longer on slow mobile data, never if a blocker stops GHL). Show a loader meanwhile, and a
+  // direct link to the same calendar if it still isn't showing after 10 seconds, so the box is never blank.
+  const [shown, setShown] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [directUrl, setDirectUrl] = useState(GHL_WIDGET_URL);
 
   useEffect(() => {
     const here = new URLSearchParams(window.location.search);
@@ -39,6 +45,7 @@ export function BookingCalendar() {
     }
     // Set once on the client (the query string only exists in the browser); form_embed.js picks the iframe up from its id
     if (frame.current) frame.current.src = u.toString();
+    setDirectUrl(u.toString());
     // Load form_embed.js only now, once the page URL and the iframe src both carry the attribution
     if (!document.querySelector(`script[src="${GHL_EMBED_SCRIPT}"]`)) {
       const s = document.createElement("script");
@@ -47,6 +54,19 @@ export function BookingCalendar() {
       document.body.appendChild(s);
     }
   }, []);
+
+  useEffect(() => {
+    if (shown) return;
+    const started = Date.now();
+    const t = window.setInterval(() => {
+      const f = frame.current;
+      if (f && f.style.visibility === "visible" && f.style.opacity !== "0") {
+        setShown(true);
+        window.clearInterval(t);
+      } else if (Date.now() - started > 10000) setSlow(true);
+    }, 250);
+    return () => window.clearInterval(t);
+  }, [shown]);
 
   // GHL posts ["msgsndr-booking-complete", {...}] to this page just before it sends the top window to
   // the calendar's redirect URL. That redirect is shared by every landing page (one calendar), so we
@@ -66,6 +86,20 @@ export function BookingCalendar() {
   return (
     <>
       <div style={{ minHeight: "720px", position: "relative" }}>
+        {!shown && (
+          <div role="status" aria-live="polite" style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", gap: "14px", padding: "140px 24px 24px", textAlign: "center", color: "#47564D", fontSize: "16px" }}>
+            <span className="fl-cal-spinner" aria-hidden="true" />
+            <span>Loading Robert&apos;s calendar…</span>
+            {slow && (
+              <span style={{ fontSize: "15px", maxWidth: "420px", lineHeight: 1.55 }}>
+                Taking a while?{" "}
+                <a href={directUrl} target="_blank" rel="noopener" style={{ color: "#206943", fontWeight: 700 }}>
+                  Open the calendar in a new tab
+                </a>
+              </span>
+            )}
+          </div>
+        )}
         <iframe
           ref={frame}
           id={`${GHL_CALENDAR_ID}_booking`}

@@ -202,3 +202,6 @@
 /* /book: the GHL widget pads its desktop layout and draws its own border; pull it up so it sits flush in the card */
 .fl-ghl-frame { margin-top: 0; }
 @media (min-width: 900px) { .fl-ghl-frame { margin-top: -64px; } }
+.fl-cal-spinner { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #EDE7D6; border-top-color: #206943; animation: fl-cal-spin .8s linear infinite; }
+@keyframes fl-cal-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fl-cal-spinner { animation-duration: 2.4s; } }
